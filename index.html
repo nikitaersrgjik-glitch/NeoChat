@@ -1,247 +1,94 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0a0e14">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NeoChat · закрытие</title>
-  <style>
-    :root {
-      --bg: #0a0e14;
-      --card: #151c26;
-      --card2: #1d2633;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: #1e9aff;
-      --accent-light: #4db8ff;
-      --accent-glow: #1e9aff33;
-      --text: #f4f7fa;
-      --muted: #8494a8;
-      --muted2: #5e6d80;
-      --radius: 24px;
-      --radius-sm: 16px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      height: 100%;
-      overflow: hidden;
-      position: fixed;
-      width: 100%;
-      overscroll-behavior: none;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-image: radial-gradient(ellipse 120% 80% at 50% -20%, #0f1a2e 0%, transparent 60%);
-      padding: calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
-      animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 40px 28px 32px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
-    /* декоративное свечение */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -20%;
-      width: 140%;
-      height: 160%;
-      background: radial-gradient(circle at 30% 20%, var(--accent-glow), transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .emoji-icon {
-      font-size: 56px;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 4px;
-      opacity: 0.7;
-      text-decoration: line-through;
-      text-decoration-color: rgba(255, 255, 255, 0.2);
-    }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 14px;
-      letter-spacing: -0.4px;
-    }
-
-    .sub {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 10px;
-      max-width: 340px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .thanks {
-      font-size: 14px;
-      color: var(--muted2);
-      margin-bottom: 28px;
-      font-style: italic;
-      letter-spacing: 0.2px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 16px 24px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      color: #fff;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
-      box-shadow: 0 8px 30px -6px var(--accent-glow), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-      letter-spacing: 0.2px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px -8px var(--accent-glow);
-    }
-
-    .btn:hover::after {
-      opacity: 1;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-      opacity: 0.9;
-    }
-
-    .btn .arrow {
-      font-size: 20px;
-      transition: transform 0.2s;
-    }
-
-    .btn:hover .arrow {
-      transform: translateX(4px);
-    }
-
-    .footer-note {
-      margin-top: 22px;
-      font-size: 11px;
-      color: var(--muted2);
-      opacity: 0.7;
-      letter-spacing: 0.3px;
-    }
-
-    /* адаптив */
-    @media (max-width: 400px) {
-      .card {
-        padding: 30px 20px 26px;
-      }
-      h1 {
-        font-size: 22px;
-      }
-      .sub {
-        font-size: 14px;
-      }
-      .btn {
-        font-size: 15px;
-        padding: 14px 20px;
-      }
-      .emoji-icon {
-        font-size: 44px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <div class="emoji-icon">🕊️</div>
-    <div class="logo">NeoChat</div>
-
-    <h1>Мессенджер закрывается</h1>
-    <p class="sub">
-      Спасибо, что были с нами. Мы завершаем работу NeoChat и переходим на новый проект.
-    </p>
-    <p class="thanks">Спасибо за каждый день вместе ❤️</p>
-
-    <a href="https://nikitaersrgjik-glitch.github.io/kassaha/" class="btn" target="_blank" rel="noopener noreferrer">
-      <span>Перейти в Банк</span>
-      <span class="arrow">→</span>
-    </a>
-
-    <div class="footer-note">Новый мессенджер уже ждёт вас</div>
-  </div>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Психологический тест</title>
+<style>
+:root{--bg:#0b1d3a;--cd:#13294d;--tx:#eaf4ff;--mu:#9bb4d3;--ac:#7cc6ff;--bd:#24406e;--rd:#e5484d;--gr:#3fb67a;--yl:#d9a441}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:linear-gradient(160deg,#0b1d3a,#102a55);color:var(--tx);min-height:100vh;display:flex;justify-content:center;padding:16px}
+#c{width:100%;max-width:640px;background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:24px;align-self:flex-start;margin-top:3vh}
+h1,h2{margin:.3em 0}h1{color:var(--ac)}small,.mu{color:var(--mu)}
+input,textarea{width:100%;font:inherit;padding:11px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;margin:4px 4px 4px 0;background:var(--ac);color:#06182f}
+button.o{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.o.on{background:var(--ac);color:#06182f}
+button.gh{background:var(--bd);color:var(--tx)}button:disabled{opacity:.4}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sc button.o{text-align:center;padding:12px 2px;font-size:13px}.sc b{display:block;font-size:20px}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin-bottom:6px}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:.3s}
+.rs{margin:12px 0}.rs div{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:4px}.rs i{display:block;height:100%}
+#e{color:var(--rd);min-height:1.2em}.note{background:var(--bg);border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+</style></head><body><div id="c"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getDatabase,ref,push,set}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const db=getDatabase(initializeApp({apiKey:"AIzaSyC3f8g5CBmBTjOO_IUVynCns5kNzn76DIc",authDomain:"bank-5c52e.firebaseapp.com",databaseURL:"https://bank-5c52e-default-rtdb.firebaseio.com",projectId:"bank-5c52e",storageBucket:"bank-5c52e.firebasestorage.app",messagingSenderId:"345132800630",appId:"1:345132800630:web:fd1d4038877731f64a9d57"}));
+const $=s=>document.querySelector(s),x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [шкала ('-' = обратный пункт), текст, доп. поле, варианты ('o' = открытый)]
+const Q=[
+['a','Я часто беспокоюсь о вещах, которые ещё не произошли.'],
+['a','Перед контрольной или выступлением у меня дрожат руки или сжимается живот.'],
+['a','Мне трудно остановить тревожные мысли перед сном.'],
+['a','Я боюсь ошибиться даже в мелочах.'],
+['a','Мне тревожно среди незнакомых людей или в новых местах.'],
+['a','Я заранее представляю худший исход событий.'],
+['a-','Я легко расслабляюсь и чувствую внутреннее спокойствие.'],
+['a','Мысли о будущем меня пугают.'],
+['s','В целом я доволен собой.'],
+['s-','Я часто сравниваю себя с другими и проигрываю.'],
+['s','Я знаю свои сильные стороны.'],
+['s-','Мне кажется, что я недостаточно хорош.'],
+['s-','Критику я переживаю очень тяжело.'],
+['s','Я могу отстоять своё мнение, даже если все против.'],
+['s-','Я стыжусь своей внешности или своего поведения.'],
+['s','Я верю, что смогу достичь своих целей.'],
+['t','Я чувствую усталость даже после отдыха.'],
+['t','Учёба и дела давят на меня так, что не остаётся сил.'],
+['t','У меня бывают головные боли или боли в животе из-за переживаний.'],
+['t','Я срываюсь на близких из-за мелочей.'],
+['t','Мне не хватает времени на отдых и увлечения.'],
+['t-','Я быстро восстанавливаюсь после трудностей.'],
+['t','Я плохо сплю или просыпаюсь разбитым.'],
+['t','Мне трудно сосредоточиться на уроках.'],
+['r','Есть человек, которому я могу доверить любой секрет.'],
+['r-','Я чувствую себя одиноким, даже когда вокруг люди.'],
+['r','В классе меня принимают таким, какой я есть.'],
+['r-','Я избегаю конфликтов, даже когда прав.'],
+['r-','Мне обидно, когда меня не берут в компанию.'],
+['r-','Меня обижали или унижали в школе или в интернете.',1],
+['r','Я легко знакомлюсь с новыми людьми.'],
+['r','Дома я чувствую поддержку и понимание.',1],
+['m','Я знаю, чего хочу от жизни.'],
+['m-','Мне трудно заставить себя начать дело.'],
+['m','То, чем я занимаюсь, кажется мне осмысленным.'],
+['m-','Я откладываю важные дела до последнего.'],
+['m','Я радуюсь своим достижениям.'],
+['m-','Я часто думаю: «Зачем всё это?»',1],
+['m','У меня есть увлечение, которое меня заряжает.'],
+['m-','Я легко сдаюсь, если не получается.'],
+['e','Моё настроение резко меняется без явной причины.'],
+['e','Меня накрывает грусть или пустота без причины.',1],
+['e-','Я умею выражать свои чувства словами.'],
+['e','Я долго переживаю обиды.'],
+['e','Я часто чувствую раздражение или злость.'],
+['e','Бывают дни, когда ничего не хочется и ничто не радует.',1],
+['e','Мне хочется плакать, но не получается — или не могу остановиться.'],
+['f','Бывали ли мысли, что лучше бы тебя не было, или желание причинить себе вред?',1,['Нет','Иногда','Часто','Сейчас']],
+['x','К кому ты обращаешься, когда тебе тяжело?',1,['К другу','К родителям','К учителю или психологу','Ищу в интернете','Ни к кому']],
+['x','Что сильнее всего тебя беспокоит сейчас? (можно пропустить)',0,'o']];
+const D={a:['Тревожность',1],s:['Самооценка',0],t:['Стресс и усталость',1],r:['Поддержка и отношения',0],m:['Мотивация',0],e:['Эмоциональное напряжение',1]};
+const LB=['Никогда','Редко','Иногда','Часто','Всегда'],lvl=v=>v<34?'низкий':v<67?'средний':'высокий';
+let i=-1,a=[],ex=[],P={};
+const T=window.T={
+start(){const f=k=>$('#'+k).value.trim();P={fn:f('fn'),ln:f('ln'),school:f('sc')};if(!P.fn||!P.ln||!P.school)return $('#e').textContent='Заполни все поля';i=0;T.q()},
+home(){$('#c').innerHTML=`<h1>🧠 Психологический тест</h1><p class=mu>50 вопросов, около 10–15 минут. Отвечай честно — правильных и неправильных ответов нет. Результаты видит только администратор теста. Это не диагноз, а ориентир для разговора.</p><input id=fn placeholder=Имя autocomplete=given-name><input id=ln placeholder=Фамилия autocomplete=family-name><input id=sc placeholder="Школа (номер или название)"><div id=e></div><button onclick="T.start()">Начать</button>`},
+q(){const[d,t,e,o]=Q[i],v=a[i];let h=`<div class=bar><i style="width:${i/Q.length*100}%"></i></div><small>Вопрос ${i+1} из ${Q.length}</small><h2>${x(t)}</h2>`;
+if(o=='o')h+=`<textarea id=ot rows=5 oninput="a[${i}]=this.value">${x(v||'')}</textarea>`;
+else if(o)h+=o.map((s,k)=>`<button class="o ${v===s?'on':''}" onclick="T.pick(${i},${k})">${x(s)}</button>`).join('');
+else h+=`<div class=sc>${LB.map((s,k)=>`<button class="o ${v===k+1?'on':''}" onclick="T.pick(${i},${k+1})"><b>${k+1}</b>${s}</button>`).join('')}</div>`;
+if(e)h+=`<textarea rows=3 placeholder="Дополнительно: расскажи подробнее (необязательно)" oninput="ex[${i}]=this.value">${x(ex[i]||'')}</textarea>`;
+h+=`<p>${i?'<button class=gh onclick="T.go(-1)">← Назад</button>':''}<button onclick="T.go(1)" ${v===undefined&&o!='o'?'disabled':''}>${i==Q.length-1?'Завершить':'Далее →'}</button></p>`;$('#c').innerHTML=h},
+pick(n,v){a[n]=typeof v=='number'&&!Array.isArray(Q[n][3])?v:Q[n][3][v];if(Q[n][2])T.q();else T.go(1)},
+go(s){i+=s;if(i>=Q.length)T.fin();else T.q()},
+async fin(){const sc={};for(const k in D){const v=Q.map((q,n)=>[q[0],n]).filter(([d])=>d[0]==k).map(([d,n])=>d.endsWith('-')?6-a[n]:a[n]);sc[k]=Math.round((v.reduce((p,q)=>p+q)/v.length-1)/4*100)}
+const ans=Q.map((q,n)=>({t:q[1],v:a[n]??'',x:ex[n]||'',d:q[0]})),flag=a[47]!='Нет';
+$('#c').innerHTML='<p>Сохраняю…</p>';
+try{await set(push(ref(db,'psy/results')),{...P,ts:Date.now(),sc,ans,flag});}catch(e){$('#c').innerHTML=`<p style="color:var(--rd)">Не удалось сохранить (${e.code}). Проверьте интернет и правила базы.</p><button onclick="T.fin()">Повторить</button>`;return}
+$('#c').innerHTML=`<h1>Спасибо, ${x(P.fn)}! 🎄</h1><p class=mu>Твои ответы сохранены. Вот краткая картина:</p>`+Object.entries(D).map(([k,[n,bad]])=>{const v=sc[k],c=(bad?v>66:v<34)?'var(--rd)':(bad?v>33:v<67)?'var(--yl)':'var(--gr)';return`<div class=rs><b>${n}</b> — ${lvl(v)} (${v}%)<div><i style="width:${v}%;background:${c}"></i></div></div>`}).join('')+
+`<div class=note>Это не диагноз. Если тебе тяжело, поговори с человеком, которому доверяешь: родителем, учителем или школьным психологом. Если ты в опасности или думаешь о том, чтобы навредить себе, сразу обратись ко взрослому или в службу экстренной помощи.</div>`}};
+window.a=a;window.ex=ex;T.home();
+</script></body></html>
