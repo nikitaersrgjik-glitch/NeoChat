@@ -1,94 +1,521 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Психологический тест</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8ff">
+<title>Психологический тест · премиум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1d3a;--cd:#13294d;--tx:#eaf4ff;--mu:#9bb4d3;--ac:#7cc6ff;--bd:#24406e;--rd:#e5484d;--gr:#3fb67a;--yl:#d9a441}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:linear-gradient(160deg,#0b1d3a,#102a55);color:var(--tx);min-height:100vh;display:flex;justify-content:center;padding:16px}
-#c{width:100%;max-width:640px;background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:24px;align-self:flex-start;margin-top:3vh}
-h1,h2{margin:.3em 0}h1{color:var(--ac)}small,.mu{color:var(--mu)}
-input,textarea{width:100%;font:inherit;padding:11px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
-button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;margin:4px 4px 4px 0;background:var(--ac);color:#06182f}
-button.o{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.o.on{background:var(--ac);color:#06182f}
-button.gh{background:var(--bd);color:var(--tx)}button:disabled{opacity:.4}
-.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sc button.o{text-align:center;padding:12px 2px;font-size:13px}.sc b{display:block;font-size:20px}
-.bar{height:6px;background:var(--bd);border-radius:6px;margin-bottom:6px}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:.3s}
-.rs{margin:12px 0}.rs div{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:4px}.rs i{display:block;height:100%}
-#e{color:var(--rd);min-height:1.2em}.note{background:var(--bg);border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
-</style></head><body><div id="c"></div>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg1:#f4f8ff; --bg2:#e6effc; --bg3:#d8e7ff;
+    --glass:rgba(255,255,255,.72);
+    --glass-strong:rgba(255,255,255,.92);
+    --border:rgba(120,160,220,.28);
+    --tx:#0f1f36; --tx2:#334b6b; --mu:#6b82a3;
+    --ac:#2f7fe0; --ac2:#5aa2f5; --ac-soft:#e4f0ff;
+    --rd:#e5484d; --yl:#d99420; --gr:#2fa96b;
+    --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+    --tr:.28s cubic-bezier(.22,.9,.36,1);
+    --shadow-lg:0 30px 70px -24px rgba(30,70,140,.4);
+    --shadow-md:0 14px 34px -14px rgba(30,70,140,.28);
+    --shadow-sm:0 4px 14px rgba(30,70,140,.12);
+    --focus:0 0 0 4px rgba(47,127,224,.16);
+  }
+  html,body{height:100%}
+  body{
+    font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg1);
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, #ffffff 0%, transparent 55%),
+      radial-gradient(900px 500px at 110% 10%, #cfe0ff 0%, transparent 50%),
+      radial-gradient(800px 600px at 50% 120%, #e2edff 0%, transparent 55%),
+      linear-gradient(165deg,var(--bg1),var(--bg2) 60%,var(--bg3));
+    background-attachment:fixed;
+    color:var(--tx);
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:18px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* декоративные плавающие пятна */
+  body::before,body::after{
+    content:'';position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none;z-index:0;
+  }
+  body::before{width:420px;height:420px;left:-140px;top:-120px;background:radial-gradient(circle,#bcd7ff,transparent 70%)}
+  body::after{width:520px;height:520px;right:-180px;bottom:-180px;background:radial-gradient(circle,#c9e2ff,transparent 70%)}
+
+  #c{
+    position:relative;z-index:1;
+    width:100%;max-width:720px;
+    background:var(--glass);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:var(--r-xl);
+    padding:34px 30px;
+    margin-top:3vh;
+    box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.95);
+    animation:cardIn .5s cubic-bezier(.22,.9,.36,1);
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* ---------- типографика ---------- */
+  h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--tx)}
+  h1 .grad{background:linear-gradient(135deg,var(--ac),#7fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:1.42rem;font-weight:700;letter-spacing:-.02em;margin:.55rem 0 .95rem;color:#0b1a2e;line-height:1.3}
+  small,.mu{color:var(--mu);font-size:.92rem;font-weight:500}
+  .lead{color:var(--tx2);font-size:1rem;margin-bottom:22px}
+
+  /* ---------- поля ---------- */
+  .field{position:relative;margin:10px 0}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:1rem;font-weight:500;
+    padding:16px 18px;border-radius:var(--r-md);
+    border:1.5px solid rgba(120,160,220,.35);
+    background:rgba(255,255,255,.85);
+    color:var(--tx);outline:none;
+    transition:border var(--tr),box-shadow var(--tr),background var(--tr);
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#9aacc4;font-weight:400}
+  .field input:focus,.field textarea:focus{border-color:var(--ac);box-shadow:var(--focus);background:#fff}
+  .field input.err{border-color:var(--rd);box-shadow:0 0 0 4px rgba(229,72,77,.12)}
+  textarea{resize:vertical;min-height:100px;line-height:1.55}
+
+  /* ---------- кнопки ---------- */
+  button{
+    font:inherit;font-weight:700;cursor:pointer;border:0;
+    border-radius:var(--r-md);padding:15px 26px;
+    background:linear-gradient(135deg,var(--ac),#4a94ee);
+    color:#fff;transition:all var(--tr);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 10px 24px -8px rgba(47,127,224,.55),inset 0 1px 0 rgba(255,255,255,.25);
+    letter-spacing:.01em;user-select:none;
+  }
+  button:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(47,127,224,.62),inset 0 1px 0 rgba(255,255,255,.3)}
+  button:active{transform:translateY(0) scale(.99)}
+  button:disabled{opacity:.38;pointer-events:none;filter:grayscale(.4);box-shadow:none}
+  button.gh{background:rgba(255,255,255,.75);color:var(--ac);border:1.5px solid var(--border);box-shadow:var(--shadow-sm)}
+  button.gh:hover{background:#fff;border-color:var(--ac2);transform:translateY(-1px)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+  .spacer{flex:1}
+
+  /* ---------- верхняя панель прогресса ---------- */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .bar{flex:1;height:8px;background:rgba(120,160,220,.22);border-radius:20px;overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#7fc0ff);border-radius:20px;transition:width .5s cubic-bezier(.22,.9,.36,1);box-shadow:0 0 14px rgba(47,127,224,.45)}
+  .step{font-size:.85rem;font-weight:700;color:var(--ac);white-space:nowrap;background:var(--ac-soft);padding:6px 12px;border-radius:999px}
+
+  /* ---------- шкала Лайкерта ---------- */
+  .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 10px}
+  .sc button.o{flex-direction:column;gap:6px;padding:16px 4px;font-size:.8rem;font-weight:600;text-align:center;
+    background:rgba(255,255,255,.8);color:var(--tx2);border:1.5px solid rgba(120,160,220,.32);box-shadow:none;
+    transition:all .16s ease}
+  .sc button.o b{font-size:1.5rem;font-weight:800;line-height:1;color:var(--ac);transition:color .16s}
+  .sc button.o:hover{background:#fff;border-color:var(--ac2);transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(47,127,224,.3)}
+  .sc button.o.on{background:linear-gradient(135deg,var(--ac),#4a94ee);color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(47,127,224,.55)}
+  .sc button.o.on b{color:#fff}
+
+  /* ---------- кнопки-варианты ---------- */
+  button.o{
+    display:block;width:100%;text-align:left;
+    background:rgba(255,255,255,.8);color:var(--tx);
+    border:1.5px solid rgba(120,160,220,.32);
+    border-radius:var(--r-md);padding:16px 18px;font-weight:600;
+    box-shadow:none;transition:all .16s ease;margin:6px 0;
+  }
+  button.o:hover{background:#fff;border-color:var(--ac2);transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(47,127,224,.28)}
+  button.o.on{background:linear-gradient(135deg,var(--ac),#4a94ee);color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(47,127,224,.55)}
+
+  /* ---------- вопрос: анимация смены ---------- */
+  .qwrap{animation:qIn .34s cubic-bezier(.22,.9,.36,1)}
+  @keyframes qIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  .qwrap.back{animation:qBack .34s cubic-bezier(.22,.9,.36,1)}
+  @keyframes qBack{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+  /* ---------- карта шкал (мини-прогресс) ---------- */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--border);font-size:.8rem;font-weight:600;color:var(--tx2)}
+  .chip i{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px rgba(47,127,224,.6)}
+  .chip.ok i{background:var(--gr);box-shadow:0 0 8px rgba(47,169,107,.6)}
+  .chip.warn i{background:var(--yl);box-shadow:0 0 8px rgba(217,148,32,.6)}
+  .chip.bad i{background:var(--rd);box-shadow:0 0 8px rgba(229,72,77,.6)}
+
+  /* ---------- ошибка ---------- */
+  #e{color:var(--rd);min-height:1.4em;margin:10px 0 0;font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:6px}
+  #e:not(:empty)::before{content:'⚠';font-size:1rem}
+
+  /* ---------- финальный экран ---------- */
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:8px}
+  .hero .emoji{font-size:3rem;line-height:1;animation:pop .6s cubic-bezier(.22,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+  .rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:26px 0 8px}
+  .ring{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px;border-radius:var(--r-lg);background:rgba(255,255,255,.75);border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:transform var(--tr)}
+  .ring:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .ring .track{stroke:rgba(120,160,220,.22);fill:none;stroke-width:9;stroke-linecap:round}
+  .ring .val{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,.9,.36,1)}
+  .ring .num{font-size:1.15rem;font-weight:800;color:var(--tx);letter-spacing:-.02em}
+  .ring .lbl{font-size:.82rem;font-weight:700;color:var(--tx2);text-align:center;line-height:1.3}
+  .ring .lvl{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .lvl.low{background:#e6f6ee;color:var(--gr)}
+  .lvl.mid{background:#fdf3e2;color:var(--yl)}
+  .lvl.high{background:#fdeaea;color:var(--rd)}
+
+  .note{
+    background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,242,255,.9));
+    border:1px solid var(--border);border-left:4px solid var(--ac);
+    border-radius:var(--r-md);padding:18px 20px;margin-top:24px;
+    font-size:.92rem;color:var(--tx2);line-height:1.6;
+  }
+  .note strong{color:var(--ac)}
+
+  /* ---------- конфетти ---------- */
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+  .confetti span{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.9;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+  /* ---------- загрузка ---------- */
+  .saving{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 0;color:var(--mu);font-weight:600}
+  .spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(47,127,224,.2);border-top-color:var(--ac);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- адаптив ---------- */
+  @media (max-width:520px){
+    #c{padding:24px 18px;border-radius:22px;margin-top:1.5vh}
+    h1{font-size:1.55rem}
+    h2{font-size:1.18rem}
+    .sc{gap:6px}
+    .sc button.o{font-size:.68rem;padding:12px 2px}
+    .sc button.o b{font-size:1.25rem}
+    button{padding:13px 18px;font-size:.95rem}
+    .rings{grid-template-columns:repeat(2,1fr);gap:12px}
+    .ring svg{width:78px;height:78px}
+    .topbar{gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+<div id="c"></div>
+<div class="confetti" id="confetti"></div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getDatabase,ref,push,set}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const db=getDatabase(initializeApp({apiKey:"AIzaSyC3f8g5CBmBTjOO_IUVynCns5kNzn76DIc",authDomain:"bank-5c52e.firebaseapp.com",databaseURL:"https://bank-5c52e-default-rtdb.firebaseio.com",projectId:"bank-5c52e",storageBucket:"bank-5c52e.firebasestorage.app",messagingSenderId:"345132800630",appId:"1:345132800630:web:fd1d4038877731f64a9d57"}));
-const $=s=>document.querySelector(s),x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// [шкала ('-' = обратный пункт), текст, доп. поле, варианты ('o' = открытый)]
-const Q=[
-['a','Я часто беспокоюсь о вещах, которые ещё не произошли.'],
-['a','Перед контрольной или выступлением у меня дрожат руки или сжимается живот.'],
-['a','Мне трудно остановить тревожные мысли перед сном.'],
-['a','Я боюсь ошибиться даже в мелочах.'],
-['a','Мне тревожно среди незнакомых людей или в новых местах.'],
-['a','Я заранее представляю худший исход событий.'],
-['a-','Я легко расслабляюсь и чувствую внутреннее спокойствие.'],
-['a','Мысли о будущем меня пугают.'],
-['s','В целом я доволен собой.'],
-['s-','Я часто сравниваю себя с другими и проигрываю.'],
-['s','Я знаю свои сильные стороны.'],
-['s-','Мне кажется, что я недостаточно хорош.'],
-['s-','Критику я переживаю очень тяжело.'],
-['s','Я могу отстоять своё мнение, даже если все против.'],
-['s-','Я стыжусь своей внешности или своего поведения.'],
-['s','Я верю, что смогу достичь своих целей.'],
-['t','Я чувствую усталость даже после отдыха.'],
-['t','Учёба и дела давят на меня так, что не остаётся сил.'],
-['t','У меня бывают головные боли или боли в животе из-за переживаний.'],
-['t','Я срываюсь на близких из-за мелочей.'],
-['t','Мне не хватает времени на отдых и увлечения.'],
-['t-','Я быстро восстанавливаюсь после трудностей.'],
-['t','Я плохо сплю или просыпаюсь разбитым.'],
-['t','Мне трудно сосредоточиться на уроках.'],
-['r','Есть человек, которому я могу доверить любой секрет.'],
-['r-','Я чувствую себя одиноким, даже когда вокруг люди.'],
-['r','В классе меня принимают таким, какой я есть.'],
-['r-','Я избегаю конфликтов, даже когда прав.'],
-['r-','Мне обидно, когда меня не берут в компанию.'],
-['r-','Меня обижали или унижали в школе или в интернете.',1],
-['r','Я легко знакомлюсь с новыми людьми.'],
-['r','Дома я чувствую поддержку и понимание.',1],
-['m','Я знаю, чего хочу от жизни.'],
-['m-','Мне трудно заставить себя начать дело.'],
-['m','То, чем я занимаюсь, кажется мне осмысленным.'],
-['m-','Я откладываю важные дела до последнего.'],
-['m','Я радуюсь своим достижениям.'],
-['m-','Я часто думаю: «Зачем всё это?»',1],
-['m','У меня есть увлечение, которое меня заряжает.'],
-['m-','Я легко сдаюсь, если не получается.'],
-['e','Моё настроение резко меняется без явной причины.'],
-['e','Меня накрывает грусть или пустота без причины.',1],
-['e-','Я умею выражать свои чувства словами.'],
-['e','Я долго переживаю обиды.'],
-['e','Я часто чувствую раздражение или злость.'],
-['e','Бывают дни, когда ничего не хочется и ничто не радует.',1],
-['e','Мне хочется плакать, но не получается — или не могу остановиться.'],
-['f','Бывали ли мысли, что лучше бы тебя не было, или желание причинить себе вред?',1,['Нет','Иногда','Часто','Сейчас']],
-['x','К кому ты обращаешься, когда тебе тяжело?',1,['К другу','К родителям','К учителю или психологу','Ищу в интернете','Ни к кому']],
-['x','Что сильнее всего тебя беспокоит сейчас? (можно пропустить)',0,'o']];
-const D={a:['Тревожность',1],s:['Самооценка',0],t:['Стресс и усталость',1],r:['Поддержка и отношения',0],m:['Мотивация',0],e:['Эмоциональное напряжение',1]};
-const LB=['Никогда','Редко','Иногда','Часто','Всегда'],lvl=v=>v<34?'низкий':v<67?'средний':'высокий';
-let i=-1,a=[],ex=[],P={};
-const T=window.T={
-start(){const f=k=>$('#'+k).value.trim();P={fn:f('fn'),ln:f('ln'),school:f('sc')};if(!P.fn||!P.ln||!P.school)return $('#e').textContent='Заполни все поля';i=0;T.q()},
-home(){$('#c').innerHTML=`<h1>🧠 Психологический тест</h1><p class=mu>50 вопросов, около 10–15 минут. Отвечай честно — правильных и неправильных ответов нет. Результаты видит только администратор теста. Это не диагноз, а ориентир для разговора.</p><input id=fn placeholder=Имя autocomplete=given-name><input id=ln placeholder=Фамилия autocomplete=family-name><input id=sc placeholder="Школа (номер или название)"><div id=e></div><button onclick="T.start()">Начать</button>`},
-q(){const[d,t,e,o]=Q[i],v=a[i];let h=`<div class=bar><i style="width:${i/Q.length*100}%"></i></div><small>Вопрос ${i+1} из ${Q.length}</small><h2>${x(t)}</h2>`;
-if(o=='o')h+=`<textarea id=ot rows=5 oninput="a[${i}]=this.value">${x(v||'')}</textarea>`;
-else if(o)h+=o.map((s,k)=>`<button class="o ${v===s?'on':''}" onclick="T.pick(${i},${k})">${x(s)}</button>`).join('');
-else h+=`<div class=sc>${LB.map((s,k)=>`<button class="o ${v===k+1?'on':''}" onclick="T.pick(${i},${k+1})"><b>${k+1}</b>${s}</button>`).join('')}</div>`;
-if(e)h+=`<textarea rows=3 placeholder="Дополнительно: расскажи подробнее (необязательно)" oninput="ex[${i}]=this.value">${x(ex[i]||'')}</textarea>`;
-h+=`<p>${i?'<button class=gh onclick="T.go(-1)">← Назад</button>':''}<button onclick="T.go(1)" ${v===undefined&&o!='o'?'disabled':''}>${i==Q.length-1?'Завершить':'Далее →'}</button></p>`;$('#c').innerHTML=h},
-pick(n,v){a[n]=typeof v=='number'&&!Array.isArray(Q[n][3])?v:Q[n][3][v];if(Q[n][2])T.q();else T.go(1)},
-go(s){i+=s;if(i>=Q.length)T.fin();else T.q()},
-async fin(){const sc={};for(const k in D){const v=Q.map((q,n)=>[q[0],n]).filter(([d])=>d[0]==k).map(([d,n])=>d.endsWith('-')?6-a[n]:a[n]);sc[k]=Math.round((v.reduce((p,q)=>p+q)/v.length-1)/4*100)}
-const ans=Q.map((q,n)=>({t:q[1],v:a[n]??'',x:ex[n]||'',d:q[0]})),flag=a[47]!='Нет';
-$('#c').innerHTML='<p>Сохраняю…</p>';
-try{await set(push(ref(db,'psy/results')),{...P,ts:Date.now(),sc,ans,flag});}catch(e){$('#c').innerHTML=`<p style="color:var(--rd)">Не удалось сохранить (${e.code}). Проверьте интернет и правила базы.</p><button onclick="T.fin()">Повторить</button>`;return}
-$('#c').innerHTML=`<h1>Спасибо, ${x(P.fn)}! 🎄</h1><p class=mu>Твои ответы сохранены. Вот краткая картина:</p>`+Object.entries(D).map(([k,[n,bad]])=>{const v=sc[k],c=(bad?v>66:v<34)?'var(--rd)':(bad?v>33:v<67)?'var(--yl)':'var(--gr)';return`<div class=rs><b>${n}</b> — ${lvl(v)} (${v}%)<div><i style="width:${v}%;background:${c}"></i></div></div>`}).join('')+
-`<div class=note>Это не диагноз. Если тебе тяжело, поговори с человеком, которому доверяешь: родителем, учителем или школьным психологом. Если ты в опасности или думаешь о том, чтобы навредить себе, сразу обратись ко взрослому или в службу экстренной помощи.</div>`}};
-window.a=a;window.ex=ex;T.home();
-</script></body></html>
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  let db = null;
+  try {
+    const app = initializeApp({
+      apiKey: "AIzaSyC3f8g5CBmBTjOO_IUVynCns5kNzn76DIc",
+      authDomain: "bank-5c52e.firebaseapp.com",
+      databaseURL: "https://bank-5c52e-default-rtdb.firebaseio.com",
+      projectId: "bank-5c52e",
+      storageBucket: "bank-5c52e.firebasestorage.app",
+      messagingSenderId: "345132800630",
+      appId: "1:345132800630:web:fd1d4038877731f64a9d57"
+    });
+    db = getDatabase(app);
+  } catch (e) { console.warn("Firebase недоступен:", e); }
+
+  const $ = s => document.querySelector(s);
+  const x = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const Q = [
+    ['a','Я часто беспокоюсь о вещах, которые ещё не произошли.'],
+    ['a','Перед контрольной или выступлением у меня дрожат руки или сжимается живот.'],
+    ['a','Мне трудно остановить тревожные мысли перед сном.'],
+    ['a','Я боюсь ошибиться даже в мелочах.'],
+    ['a','Мне тревожно среди незнакомых людей или в новых местах.'],
+    ['a','Я заранее представляю худший исход событий.'],
+    ['a-','Я легко расслабляюсь и чувствую внутреннее спокойствие.'],
+    ['a','Мысли о будущем меня пугают.'],
+    ['s','В целом я доволен собой.'],
+    ['s-','Я часто сравниваю себя с другими и проигрываю.'],
+    ['s','Я знаю свои сильные стороны.'],
+    ['s-','Мне кажется, что я недостаточно хорош.'],
+    ['s-','Критику я переживаю очень тяжело.'],
+    ['s','Я могу отстоять своё мнение, даже если все против.'],
+    ['s-','Я стыжусь своей внешности или своего поведения.'],
+    ['s','Я верю, что смогу достичь своих целей.'],
+    ['t','Я чувствую усталость даже после отдыха.'],
+    ['t','Учёба и дела давят на меня так, что не остаётся сил.'],
+    ['t','У меня бывают головные боли или боли в животе из-за переживаний.'],
+    ['t','Я срываюсь на близких из-за мелочей.'],
+    ['t','Мне не хватает времени на отдых и увлечения.'],
+    ['t-','Я быстро восстанавливаюсь после трудностей.'],
+    ['t','Я плохо сплю или просыпаюсь разбитым.'],
+    ['t','Мне трудно сосредоточиться на уроках.'],
+    ['r','Есть человек, которому я могу доверить любой секрет.'],
+    ['r-','Я чувствую себя одиноким, даже когда вокруг люди.'],
+    ['r','В классе меня принимают таким, какой я есть.'],
+    ['r-','Я избегаю конфликтов, даже когда прав.'],
+    ['r-','Мне обидно, когда меня не берут в компанию.'],
+    ['r-','Меня обижали или унижали в школе или в интернете.',1],
+    ['r','Я легко знакомлюсь с новыми людьми.'],
+    ['r','Дома я чувствую поддержку и понимание.',1],
+    ['m','Я знаю, чего хочу от жизни.'],
+    ['m-','Мне трудно заставить себя начать дело.'],
+    ['m','То, чем я занимаюсь, кажется мне осмысленным.'],
+    ['m-','Я откладываю важные дела до последнего.'],
+    ['m','Я радуюсь своим достижениям.'],
+    ['m-','Я часто думаю: «Зачем всё это?»',1],
+    ['m','У меня есть увлечение, которое меня заряжает.'],
+    ['m-','Я легко сдаюсь, если не получается.'],
+    ['e','Моё настроение резко меняется без явной причины.'],
+    ['e','Меня накрывает грусть или пустота без причины.',1],
+    ['e-','Я умею выражать свои чувства словами.'],
+    ['e','Я долго переживаю обиды.'],
+    ['e','Я часто чувствую раздражение или злость.'],
+    ['e','Бывают дни, когда ничего не хочется и ничто не радует.',1],
+    ['e','Мне хочется плакать, но не получается — или не могу остановиться.'],
+    ['f','Бывали ли мысли, что лучше бы тебя не было, или желание причинить себе вред?',1,['Нет','Иногда','Часто','Сейчас']],
+    ['x','К кому ты обращаешься, когда тебе тяжело?',1,['К другу','К родителям','К учителю или психологу','Ищу в интернете','Ни к кому']],
+    ['x','Что сильнее всего тебя беспокоит сейчас? (можно пропустить)',0,'o']
+  ];
+
+  const D = {
+    a:['Тревожность',1], s:['Самооценка',0], t:['Стресс и усталость',1],
+    r:['Поддержка и отношения',0], m:['Мотивация',0], e:['Эмоциональное напряжение',1]
+  };
+  const LB = ['Никогда','Редко','Иногда','Часто','Всегда'];
+  const lvl = v => v < 34 ? 'низкий' : v < 67 ? 'средний' : 'высокий';
+  const lvlCls = v => v < 34 ? 'low' : v < 67 ? 'mid' : 'high';
+  const valColor = (k, v) => {
+    const bad = D[k][1];
+    if (bad) return v > 66 ? 'var(--rd)' : v > 33 ? 'var(--yl)' : 'var(--gr)';
+    return v < 34 ? 'var(--rd)' : v < 67 ? 'var(--yl)' : 'var(--gr)';
+  };
+
+  const STORE_KEY = 'psy_test_draft_v1';
+  let i = -1, a = [], ex = [], P = {}, direction = 1;
+
+  const saveDraft = () => {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ P, a, ex, i })); } catch {}
+  };
+  const clearDraft = () => { try { localStorage.removeItem(STORE_KEY); } catch {} };
+
+  const T = {
+    home() {
+      let draft = null;
+      try { draft = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch {}
+      const canResume = draft && draft.P && draft.P.fn && draft.i >= 0 && draft.i < Q.length;
+      $('#c').innerHTML = `
+        <div class="hero" style="align-items:flex-start;text-align:left">
+          <h1>Психологический <span class="grad">тест</span></h1>
+          <p class="lead">50 вопросов · 10–15 минут. Отвечай честно — правильных и неправильных ответов нет. Результаты видит только администратор. Это не диагноз, а ориентир для разговора.</p>
+        </div>
+        <div class="field"><input id="fn" placeholder="Имя" autocomplete="given-name"></div>
+        <div class="field"><input id="ln" placeholder="Фамилия" autocomplete="family-name"></div>
+        <div class="field"><input id="sc" placeholder="Школа (номер или название)"></div>
+        <div id="e"></div>
+        <div class="btn-row">
+          <button onclick="T.start()" style="flex:1;min-width:180px">Начать тест →</button>
+          ${canResume ? `<button class="gh" onclick="T.resume()">Продолжить с вопроса ${draft.i + 1}</button>` : ''}
+        </div>
+      `;
+    },
+
+    start() {
+      const f = k => $('#' + k).value.trim();
+      const fn = f('fn'), ln = f('ln'), sc = f('sc');
+      const bad = [];
+      if (!fn) { $('#fn').classList.add('err'); bad.push('Имя'); } else $('#fn').classList.remove('err');
+      if (!ln) { $('#ln').classList.add('err'); bad.push('Фамилию'); } else $('#ln').classList.remove('err');
+      if (!sc) { $('#sc').classList.add('err'); bad.push('Школу'); } else $('#sc').classList.remove('err');
+      if (bad.length) { $('#e').textContent = 'Заполни: ' + bad.join(', '); return; }
+      P = { fn, ln, school: sc };
+      i = 0; a = []; ex = []; direction = 1;
+      saveDraft();
+      T.q();
+    },
+
+    resume() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORE_KEY));
+        P = d.P; a = d.a || []; ex = d.ex || []; i = d.i;
+        direction = 1;
+        T.q();
+      } catch { T.home(); }
+    },
+
+    q() {
+      const [d, t, e, o] = Q[i];
+      const v = a[i];
+      const pct = Math.round((i / Q.length) * 100);
+      let h = `<div class="qwrap ${direction < 0 ? 'back' : ''}">
+        <div class="topbar">
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="step">${i + 1} / ${Q.length}</div>
+        </div>
+        <h2>${x(t)}</h2>`;
+
+      if (o === 'o') {
+        h += `<div class="field"><textarea id="ot" rows="4" placeholder="Твой ответ..." oninput="T.input(${i}, this.value)">${x(v || '')}</textarea></div>`;
+      } else if (o) {
+        h += o.map((s, k) =>
+          `<button class="o ${v === s ? 'on' : ''}" onclick="T.pick(${i},${k})">${x(s)}</button>`
+        ).join('');
+      } else {
+        h += `<div class="sc">${LB.map((s, k) =>
+          `<button class="o ${v === k + 1 ? 'on' : ''}" onclick="T.pick(${i},${k + 1})" aria-label="${s}">
+             <b>${k + 1}</b>${s}
+           </button>`
+        ).join('')}</div>`;
+      }
+
+      if (e) {
+        h += `<div class="field" style="margin-top:14px"><textarea rows="3" placeholder="Дополнительно: расскажи подробнее (необязательно)" oninput="T.exInput(${i}, this.value)">${x(ex[i] || '')}</textarea></div>`;
+      }
+
+      h += `<div class="btn-row">
+        ${i ? '<button class="gh" onclick="T.go(-1)">← Назад</button>' : ''}
+        <span class="spacer"></span>
+        <button onclick="T.go(1)" ${v === undefined && o !== 'o' ? 'disabled' : ''}>
+          ${i === Q.length - 1 ? 'Завершить ✓' : 'Далее →'}
+        </button>
+      </div></div>`;
+
+      $('#c').innerHTML = h;
+      if (e || o === 'o') {
+        const el = $('#ot') || $('#c textarea');
+        if (el && !v && !ex[i]) setTimeout(() => el.focus({ preventScroll: true }), 60);
+      }
+    },
+
+    input(n, val) { a[n] = val; saveDraft(); T.refreshNext(n); },
+    exInput(n, val) { ex[n] = val; saveDraft(); },
+
+    pick(n, v) {
+      if (Array.isArray(Q[n][3])) a[n] = Q[n][3][v];
+      else a[n] = v;
+      saveDraft();
+      if (Q[n][2]) T.q();
+      else T.go(1);
+    },
+
+    // обновить только состояние кнопки Далее (без перерисовки всего вопроса)
+    refreshNext(n) {
+      const btn = [...document.querySelectorAll('button')].find(b => /Далее|Завершить/.test(b.textContent));
+      if (!btn) return;
+      const [d, t, e, o] = Q[n];
+      if (a[n] !== undefined || o === 'o') btn.disabled = false;
+    },
+
+    go(s) {
+      direction = s;
+      i += s;
+      saveDraft();
+      if (i >= Q.length) T.fin();
+      else if (i < 0) { i = 0; T.q(); }
+      else T.q();
+    },
+
+    async fin() {
+      // подсчёт
+      const sc = {};
+      for (const k in D) {
+        const vals = Q.map((q, n) => [q[0], n])
+          .filter(([d]) => d[0] === k)
+          .map(([d, n]) => d.endsWith('-') ? 6 - a[n] : a[n]);
+        sc[k] = Math.round((vals.reduce((p, q) => p + q, 0) / vals.length - 1) / 4 * 100);
+      }
+      const ans = Q.map((q, n) => ({ t: q[1], v: a[n] ?? '', x: ex[n] || '', d: q[0] }));
+      const flag = a[47] !== 'Нет';
+
+      $('#c').innerHTML = `<div class="saving"><div class="spinner"></div><div>Сохраняю результаты…</div></div>`;
+
+      try {
+        if (!db) throw new Error('Firebase недоступен');
+        await set(push(ref(db, 'psy/results')), { ...P, ts: Date.now(), sc, ans, flag });
+      } catch (e) {
+        $('#c').innerHTML = `
+          <h1>Не удалось сохранить</h1>
+          <p class="lead" style="color:var(--rd)">${x(e.code || e.message)}. Проверь интернет и правила базы.</p>
+          <div class="btn-row">
+            <button onclick="T.fin()">Повторить</button>
+            <button class="gh" onclick="T.home()">На главную</button>
+          </div>`;
+        return;
+      }
+
+      clearDraft();
+      T.results(sc);
+    },
+
+    results(sc) {
+      const rings = Object.entries(D).map(([k, [name, bad]]) => {
+        const v = sc[k];
+        const color = valColor(k, v);
+        const C = 2 * Math.PI * 42; // окружность r=42
+        const off = C * (1 - v / 100);
+        return `<div class="ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="track" cx="50" cy="50" r="42"/>
+            <circle class="val" cx="50" cy="50" r="42"
+              stroke="${color}" stroke-dasharray="${C}" stroke-dashoffset="${C}"
+              data-off="${off}"/>
+          </svg>
+          <div class="num">${v}%</div>
+          <div class="lbl">${name}</div>
+          <div class="lvl ${lvlCls(v)}">${lvl(v)}</div>
+        </div>`;
+      }).join('');
+
+      $('#c').innerHTML = `
+        <div class="hero">
+          <div class="emoji">🎉</div>
+          <h1 style="margin-top:10px">Спасибо, <span class="grad">${x(P.fn)}</span>!</h1>
+          <p class="lead" style="margin-bottom:0">Ответы сохранены. Вот твоя картина по шести шкалам:</p>
+        </div>
+        <div class="rings">${rings}</div>
+        <div class="note">
+          <strong>Важно:</strong> это не диагноз. Если тебе тяжело, поговори с человеком, которому доверяешь: родителем, учителем или школьным психологом. Если ты в опасности или думаешь о том, чтобы навредить себе, сразу обратись ко взрослому или в службу экстренной помощи.
+        </div>
+        <div class="btn-row">
+          <button class="gh" onclick="T.home()">Пройти ещё раз</button>
+        </div>
+      `;
+
+      // анимация колец
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.ring .val').forEach(c => {
+          const off = c.getAttribute('data-off');
+          setTimeout(() => { c.style.strokeDashoffset = off; }, 80);
+        });
+      });
+      T.confetti();
+    },
+
+    confetti() {
+      const box = $('#confetti');
+      const colors = ['#2f7fe0','#5aa2f5','#7fc0ff','#2fa96b','#d99420','#e5484d','#b7d6ff'];
+      for (let n = 0; n < 80; n++) {
+        const s = document.createElement('span');
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.background = colors[(Math.random() * colors.length) | 0];
+        s.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        s.style.animationDelay = (Math.random() * 0.8) + 's';
+        s.style.transform = `rotate(${Math.random() * 360}deg)`;
+        s.style.width = (6 + Math.random() * 8) + 'px';
+        s.style.height = (8 + Math.random() * 12) + 'px';
+        box.appendChild(s);
+        setTimeout(() => s.remove(), 5200);
+      }
+    }
+  };
+
+  window.T = T;
+  T.home();
+</script>
+</body>
+</html>
