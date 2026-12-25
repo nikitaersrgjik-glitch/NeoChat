@@ -21,6 +21,63 @@ video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;t
 footer{text-align:center;color:#76839e;font-size:10px;margin:18px 0 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}
 @media(max-width:560px){header{padding:0 14px}.side{display:flex}.panel{padding:13px}main{padding:18px 10px}.controls .btn{flex:1}}
+
+/* PREMIUM VISUAL UPGRADE */
+:root{--cyan:#78efff;--violet:#a88bff;--muted:#b7c3dc}
+body{background:
+ radial-gradient(ellipse at 12% 18%,#47317a55 0,transparent 34%),
+ radial-gradient(ellipse at 88% 30%,#176a8050 0,transparent 32%),
+ radial-gradient(ellipse at 50% -18%,#343d78 0,#11182b 46%,#070a12 100%);
+ background-attachment:fixed;letter-spacing:.1px}
+header{height:74px;padding-inline:clamp(15px,4vw,48px);background:#080d19c9;border-bottom:1px solid #9aabff22;box-shadow:0 8px 35px #0003}
+.logo{font-size:15px;letter-spacing:2.5px;text-shadow:0 0 22px #78efff55}
+.logo:before{content:"✦";color:#a88bff;margin-right:9px}
+.coins{padding:10px 17px;background:linear-gradient(120deg,#30294d,#1d2b48);border:1px solid #f5d47755;box-shadow:inset 0 1px #ffffff18,0 5px 22px #0003;font-size:14px}
+main{max-width:1280px;padding-top:34px}
+.intro{margin:8px 0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #78efff38;border-radius:30px;background:#78efff0d;box-shadow:0 0 28px #78efff12;font-size:10px}
+.eyebrow:before{content:"";width:6px;height:6px;background:#78efff;border-radius:50%;box-shadow:0 0 12px #78efff}
+.intro h1{font-size:clamp(34px,6vw,54px);letter-spacing:-2px;margin:14px 0 9px;background:linear-gradient(100deg,#fff 20%,#b5b4ff 56%,#78efff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.intro p{font-size:14px;color:#b5c1d9}
+.layout{gap:20px;align-items:start}
+.panel{position:relative;background:linear-gradient(145deg,#1a2540f2,#101729f5);border:1px solid #a9bbff22;border-radius:24px;padding:20px;box-shadow:0 20px 60px #0005,inset 0 1px #ffffff0c;backdrop-filter:blur(14px);transition:border-color .25s,transform .25s}
+.panel:hover{border-color:#9c8bff55}
+.camera-panel{padding:21px}
+.cam-head{margin-bottom:15px}
+.cam-head b{font-size:13px;letter-spacing:1.2px}
+.status{padding:7px 10px;border:1px solid #80f0c32b;background:#80f0c30c;border-radius:30px;font-weight:750;font-size:10px;letter-spacing:.2px}
+.video-wrap{border-radius:19px;border:1px solid #a7b9ff40;box-shadow:0 12px 35px #0007,inset 0 0 0 1px #ffffff0b}
+.video-wrap:after{content:"";position:absolute;inset:10px;border:1px solid #ffffff20;border-radius:13px;pointer-events:none;z-index:2;background:linear-gradient(#8cecff55,#8cecff55) left top/32px 2px no-repeat,linear-gradient(#8cecff55,#8cecff55) left top/2px 32px no-repeat,linear-gradient(#8cecff55,#8cecff55) right top/32px 2px no-repeat,linear-gradient(#8cecff55,#8cecff55) right top/2px 32px no-repeat,linear-gradient(#8cecff55,#8cecff55) left bottom/32px 2px no-repeat,linear-gradient(#8cecff55,#8cecff55) left bottom/2px 32px no-repeat,linear-gradient(#8cecff55,#8cecff55) right bottom/32px 2px no-repeat,linear-gradient(#8cecff55,#8cecff55) right bottom/2px 32px no-repeat}
+.placeholder{background:radial-gradient(ellipse at 50% 35%,#35436b,#10172a 70%);color:#e0e8ff}
+.placeholder .camicon{font-size:50px;filter:drop-shadow(0 0 18px #78efff88)}
+.placeholder b{font-size:15px;letter-spacing:.2px}
+.controls{gap:10px;margin-top:16px}
+.btn{padding:13px 17px;border-radius:13px;background:linear-gradient(110deg,#675cf3,#a35dff 55%,#5e9dff);box-shadow:0 7px 22px #7c61ff38,inset 0 1px #ffffff35;transition:transform .2s,filter .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 27px #7c61ff55}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn.secondary{background:linear-gradient(145deg,#263654,#1b2942);border:1px solid #7d91bd40;box-shadow:inset 0 1px #ffffff0c}
+.help{font-size:11px;color:#aab8d2;line-height:1.65;margin-top:15px}
+.side{gap:15px}
+.section-title{font-size:12px;letter-spacing:1px;margin-bottom:14px;color:#f1f3ff}
+.section-title small{font-size:10px;color:#aab8d2}
+.stats{gap:10px}
+.stat{position:relative;overflow:hidden;padding:14px;background:linear-gradient(145deg,#101a30,#0c1323);border:1px solid #a3b7ee20;border-radius:15px;min-height:77px}
+.stat:after{content:"";position:absolute;width:60px;height:60px;right:-28px;top:-30px;border-radius:50%;background:#8c7aff18;filter:blur(4px)}
+.stat b{font-size:25px;letter-spacing:-.7px;color:#fff}
+.stat span{font-size:9px;letter-spacing:.8px;color:#b3bfd7;font-weight:800}
+.shopitem{padding:11px;background:linear-gradient(110deg,#111b30,#0c1425);border:1px solid #9aafff20;border-radius:14px;transition:transform .2s,border-color .2s}
+.shopitem:hover{transform:translateX(2px);border-color:#9d82ff70}
+.shopicon{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#37466b,#252c50);border:1px solid #ffffff16;box-shadow:inset 0 1px #ffffff18}
+.shopdesc b{font-size:12px;color:#f3f5ff}.shopdesc small{font-size:10px;color:#b3bfd7;line-height:1.4}
+.buy{padding:9px 11px;background:linear-gradient(145deg,#2c3b5d,#202c47);border:1px solid #8da7e84a;transition:.2s}
+.buy:hover:not(:disabled){background:linear-gradient(145deg,#5546a2,#344b7a);border-color:#b9a7ff}
+.log{font-size:11px;color:#cbd5e8;max-height:125px;line-height:1.9}
+.toast{background:linear-gradient(120deg,#27375a,#352b62);border:1px solid #9d8aff80;box-shadow:0 12px 35px #0008,0 0 25px #987cff22;padding:13px 19px}
+footer{color:#8e9bb8;letter-spacing:.3px;margin-top:22px}
+@media(max-width:850px){.panel{padding:17px}}
+@media(max-width:560px){header{height:64px}.intro h1{letter-spacing:-1.3px}.panel,.camera-panel{padding:14px;border-radius:19px}.cam-head{align-items:flex-start;gap:8px}.status{font-size:9px}.controls{display:grid;grid-template-columns:1fr 1fr}.controls .btn:first-child{grid-column:1/-1}.help{font-size:10px}.stat{padding:12px}.stat b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
